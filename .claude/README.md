@@ -18,9 +18,9 @@ Claude Code でこのサイトを直すときに使う、レビュー役とス�
 | スキル | 用途 | 出典・ライセンス |
 |---|---|---|
 | `skills/frontend-design` | テンプレ感のない見た目づくり（配色・書体・レイアウトの方向性） | https://github.com/anthropics/skills （コミット 8a1541c）。`LICENSE.txt` |
-| `skills/webapp-testing` | Playwright でページを実際に開いて表示確認・スクリーンショット | 同上 |
-| `skills/9110-theme-factory` | 配色・書体のテーマ見本10種。色決めのたたき台に使う | 同上 |
-| `skills/9020-canvas-design` | チラシ・SNSシェア画像（OGP）などを PNG/PDF で作る。`canvas-fonts/` にフォントを同梱（約5.6MB。使わないなら消してよい） | 同上。フォントは各 `*-OFL.txt` |
+| `skills/webapp-testing` | Playwright でページを実際に開いて表示確認・スクリーンショット | 同上（`frontend-design` と同じ） |
+| `skills/9110-theme-factory` | 配色・書体のテーマ見本10種。色決めのたたき台に使う | Apache License 2.0（`LICENSE.txt`）。取得元のコミットは記録なし |
+| `skills/9020-canvas-design` | チラシ・SNSシェア画像（OGP）などを PNG/PDF で作る。`canvas-fonts/` にフォントを同梱（約5.6MB。使わないなら消してよい） | Apache License 2.0（`LICENSE.txt`）。取得元のコミットは記録なし。フォントは各 `*-OFL.txt` |
 | `skills/1610-security-audit` | コード全体のセキュリティ監査（「セキュリティ監査して」で起動） | 方法論は Cloudflare security-audit-skill（MIT、`references/LICENSE`） |
 
 フォルダ名の番号（`1610-` など）は、ファイル同士の参照を保つために元のまま残している。
