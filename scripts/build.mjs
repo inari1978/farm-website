@@ -7,8 +7,10 @@ import nunjucks from "nunjucks";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(ROOT, "_site");
-// 公開URL。独自ドメインにしたらここと src/404.html を直す
+// 公開URL。独自ドメインにしたらここを直す
 const SITE_URL = "https://inari1978.github.io/farm-website/";
+// 公開URLのうちドメインより後ろ（"/farm-website/"）。404ページの絶対パスに使う
+const BASE_PATH = new URL(SITE_URL).pathname;
 
 const PAGES = [
   { page: "top", template: "index.njk", out: "index.html", root: "",
@@ -25,6 +27,11 @@ const PAGES = [
     description: "DiDiFarmへのお問い合わせはこちらから。畑の野菜や作り置きについて、お気軽にどうぞ。",
     // 送信先（Googleスプレッドシート）とつなぐまでは検索に載せない
     noindex: true, ogp: false },
+  // どの階層のURLからでも表示されるため、リンクは公開URLからの絶対パスにする
+  { page: "404", template: "404.njk", out: "404.html", root: BASE_PATH,
+    title: "ページが見つかりません｜DiDiFarm",
+    description: "お探しのページは見つかりませんでした。",
+    noindex: true, ogp: false },
 ];
 
 const content = {};
@@ -32,32 +39,42 @@ for (const name of ["site", "top", "farm", "kitchen"]) {
   content[name] = yaml.load(fs.readFileSync(path.join(ROOT, "content", `${name}.yml`), "utf8")) ?? {};
 }
 
-const escape = (s) => nunjucks.lib.escape(String(s ?? ""));
+const escapeHtml = (s) => nunjucks.lib.escape(String(s ?? ""));
+const safeHtml = (html) => new nunjucks.runtime.SafeString(html);
+const isAbsoluteUrl = (s) => /^https?:\/\//.test(s);
+
+// SNS用の画像は、ファイルがあるときだけ出す（消し忘れたパスで、表示されない画像を案内しないため）
+const ogpImage = String(content.site.ogp_image ?? "").trim();
+if (ogpImage && !isAbsoluteUrl(ogpImage) && !fs.existsSync(path.join(ROOT, ogpImage))) {
+  console.warn(`warning: content/site.yml の ogp_image（${ogpImage}）が見つからないため、og:image を出しません`);
+  content.site.ogp_image = "";
+}
+
 const env = new nunjucks.Environment(new nunjucks.FileSystemLoader(path.join(ROOT, "src")), {
   autoescape: true,
   throwOnUndefined: false,
 });
 
 // 改行を <br> にする（キャッチコピー用）
-env.addFilter("lines", (s) => new nunjucks.runtime.SafeString(escape(s).trim().replace(/\r?\n/g, "<br>")));
+env.addFilter("lines", (s) => safeHtml(escapeHtml(s).trim().replace(/\r?\n/g, "<br>")));
 // 1行を1段落にする（本文用）
-env.addFilter("paras", (s) => new nunjucks.runtime.SafeString(
+env.addFilter("paras", (s) => safeHtml(
   String(s ?? "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean)
-    .map((l) => `<p>${escape(l)}</p>`).join("\n        "),
+    .map((l) => `<p>${escapeHtml(l)}</p>`).join("\n        "),
 ));
 // 見出し用：読点のあと・空白の位置で折り返せるようにする（空白は表示しない）
-env.addFilter("heading", (s) => new nunjucks.runtime.SafeString(
-  escape(s).trim().replace(/[ 　]+/g, "<wbr>").replace(/、(?!$)/g, "、<wbr>"),
+env.addFilter("heading", (s) => safeHtml(
+  escapeHtml(s).trim().replace(/[ \u3000]+/g, "<wbr>").replace(/、(?!$)/g, "、<wbr>"),
 ));
 // 写真のパスをページの階層に合わせる。content には "images/xxx.jpg" の形で入っている
 env.addFilter("media", (src, root) => {
   const s = String(src ?? "").trim();
-  if (/^https?:\/\//.test(s)) return s;
+  if (isAbsoluteUrl(s)) return s;
   return root + s.replace(/^\/+/, "");
 });
 env.addFilter("absUrl", (src) => {
   const s = String(src ?? "").trim();
-  if (/^https?:\/\//.test(s)) return s;
+  if (isAbsoluteUrl(s)) return s;
   return SITE_URL + s.replace(/^\/+/, "");
 });
 // リンク先は http(s) だけ許す。入力ミスや javascript: などはインスタのトップに置き換える
@@ -87,13 +104,20 @@ for (const p of PAGES) {
   fs.writeFileSync(file, html);
 }
 
-fs.copyFileSync(path.join(ROOT, "src", "404.html"), path.join(OUT, "404.html"));
 fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
 for (const dir of ["assets", "images"]) {
   fs.cpSync(path.join(ROOT, dir), path.join(OUT, dir), {
     recursive: true,
     filter: (f) => !f.endsWith("README.md"),
   });
+}
+
+// JS が読み込む共通部品（import "./form.js"）にも同じ番号を付け、新旧のファイルが混ざらないようにする
+const assetsOut = path.join(OUT, "assets");
+for (const name of fs.readdirSync(assetsOut).filter((n) => n.endsWith(".js"))) {
+  const file = path.join(assetsOut, name);
+  const js = fs.readFileSync(file, "utf8");
+  fs.writeFileSync(file, js.replace(/(from "\.\/[\w-]+\.js)"/g, `$1?v=${version}"`));
 }
 
 console.log(`built ${PAGES.length} pages -> _site/`);
