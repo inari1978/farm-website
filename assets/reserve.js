@@ -6,8 +6,8 @@ import { EMAIL_PATTERN, createValidator, isBot, setBusy, showDemoNotes, wait } f
 const ENDPOINT = "";
 const isDemo = ENDPOINT === "";
 
-// カレンダーに出す期間：今月から何か月先までか（1 なら今月と来月。それより先の枠は、シートに入れてあっても出ない）
-const MONTHS_AHEAD = 1;
+// カレンダーに出す期間：今月から何か月先までか（3 なら今月と、その先の3か月。それより先の枠は、シートに入れてあっても出ない）
+const MONTHS_AHEAD = 3;
 // 直前の予約は受けない：何日前まで受け付けるか（受け口 reserve.gs の LEAD_DAYS と同じ値にする）
 const LEAD_DAYS = 2;
 
