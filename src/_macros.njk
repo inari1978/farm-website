@@ -1,8 +1,38 @@
 {# ページ共通の部品。中身は content/*.yml から渡す #}
 
-{% macro nav(page, root, kitchen) -%}
-<nav class="site-nav" aria-label="サイト内のリンク"><a href="{{ root }}farm/"{% if page == 'farm' %} aria-current="page"{% endif %}>長野の畑</a>
+{# サイト名とナビ。全ページの一番上に置く #}
+{% macro siteHead(page, root, kitchen) -%}
+<a class="hero-site" href="{{ root or './' }}">DiDiFarm</a>
+  <nav class="site-nav" aria-label="サイト内のリンク"><a href="{{ root }}farm/"{% if page == 'farm' %} aria-current="page"{% endif %}>長野の畑</a>
 {%- if kitchen.published or page == 'kitchen' %}<a href="{{ root }}kitchen/"{% if page == 'kitchen' %} aria-current="page"{% endif %}>作り置き</a><a class="nav-cta" href="{{ '#reserve' if page == 'kitchen' else root + 'kitchen/#reserve' }}">予約する</a>{% endif %}</nav>
+{%- endmacro %}
+
+{# ページの一番上（トップ・畑・作り置き）：サイト名・ナビ・等高線・キャッチコピー。
+   等高線は山あいの畑らしさを出す飾り。畑の話をするページほど線を足して、山を近くに見せる #}
+{% macro hero(page, root, kitchen, hero) -%}
+<header class="hero">
+  {{ siteHead(page, root, kitchen) }}
+
+  <svg class="contour" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
+    <path opacity=".10" d="M0 520 C200 470 330 380 520 360 S860 300 1200 330"/>
+    <path opacity=".14" d="M0 540 C220 500 360 420 540 400 S880 350 1200 370"/>
+    <path opacity=".18" d="M0 560 C240 530 390 460 560 440 S900 400 1200 410"/>
+    <path opacity=".22" d="M0 578 C260 556 420 500 580 482 S920 448 1200 452"/>
+    {%- if page != 'kitchen' %}
+    <path opacity=".10" d="M0 300 C160 280 260 210 420 200 S700 230 860 170 S1100 120 1200 130"/>
+    <path opacity=".13" d="M0 330 C180 310 280 250 440 240 S720 270 880 215 S1110 170 1200 180"/>
+    <path opacity=".16" d="M0 362 C200 345 300 292 460 282 S740 310 900 262 S1120 222 1200 230"/>
+    {%- endif %}
+    {%- if page == 'farm' %}
+    <path opacity=".08" d="M620 120 C700 70 820 60 900 100 S1000 190 900 210 S700 200 620 120Z"/>
+    <path opacity=".08" d="M680 125 C730 95 810 90 860 115 S920 170 860 182 S730 175 680 125Z"/>
+    {%- endif %}
+  </svg>
+
+  <p class="hero-altitude">{{ hero.place_small }}<strong>{{ hero.place_big }}</strong>{{ hero.place_after }}</p>
+
+  <h1 class="hero-copy">{{ hero.catch | lines }}<span>{{ hero.catch_sub }}</span></h1>
+</header>
 {%- endmacro %}
 
 {# 写真。未設定・読み込み失敗のときは label を仮置きの文字として出す #}
@@ -11,15 +41,9 @@
 {%- if src %}<img src="{{ src | media(root) }}" alt="{{ alt }}" loading="lazy" onerror="this.remove()">{% endif %}{{ label }}</{{ tag }}>
 {%- endmacro %}
 
-{% macro heroText(hero) -%}
-  <p class="hero-altitude">{{ hero.place_small }}<strong>{{ hero.place_big }}</strong>{{ hero.place_after }}</p>
-
-  <h1 class="hero-copy">{{ hero.catch | lines }}<span>{{ hero.catch_sub }}</span></h1>
-{%- endmacro %}
-
 {# トップと畑の「インスタで」。count 枚まで写真を並べ、未設定なら仮置きの枠を出す #}
 {% macro insta(block, site, count, root) -%}
-  <section class="now-insta" aria-labelledby="insta-title">
+  <section class="insta" aria-labelledby="insta-title">
     <div class="inner">
       <div>
         <h2 id="insta-title">{{ block.heading | heading }}</h2>
