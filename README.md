@@ -36,5 +36,6 @@ DiDiFarm のホームページ（GitHub Pages で公開）。
 
 手元で確かめるとき（Node.js 22 以上）：`npm ci && npm run lint && npm run build` で `_site/` ができる。
 
+- Claude Code で直すときの前提：`CLAUDE.md`、レビュー役とスキル：`.claude/README.md`
 - 写真の置き方：`images/README.md`
 - 仕様書・運用ガイドは非公開のリポジトリで管理しています。
