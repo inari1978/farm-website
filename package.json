@@ -2,13 +2,20 @@
   "name": "farm-website",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "images": "node scripts/optimize-images.mjs"
+    "images": "node scripts/optimize-images.mjs",
+    "lint": "eslint ."
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
     "js-yaml": "^4.3.2",
     "nunjucks": "^3.2.4",
-    "sharp": "^0.34.5"
+    "sharp": "^0.35.6"
   }
 }

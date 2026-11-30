@@ -45,6 +45,15 @@ a:focus-visible, button:focus-visible {
   padding: 6px var(--gutter);
 }
 
+/* ---------- ページが見つからないとき ---------- */
+.hero.not-found { grid-template-columns: 1fr; }
+.not-found h1 {
+  font-family: var(--serif);
+  color: var(--forest);
+  font-size: clamp(26px, 5vw, 40px);
+  margin: 0 0 16px;
+}
+
 /* ---------- トップ ---------- */
 .hero {
   position: relative;
@@ -246,6 +255,8 @@ h2, h3, main h1 {
   gap: clamp(28px, 5vw, 64px);
   align-items: center;
 }
+/* 写真を並べず、文字だけを置くとき（作り置きの「料金と対応エリア」） */
+.now-insta .inner.single { display: block; }
 .insta-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -535,7 +546,7 @@ div.door .go { color: var(--soil); font-weight: 500; }
 
 /* 種類はボタン風の選択肢にする（スマホで押しやすいように） */
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.chip { margin: 0 !important; font-weight: 500 !important; cursor: pointer; }
+.form .chip { margin: 0; font-weight: 500; cursor: pointer; }
 .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .chip span {
   display: inline-block;
@@ -561,7 +572,7 @@ div.door .go { color: var(--soil); font-weight: 500; }
 .privacy summary { cursor: pointer; color: var(--forest); font-weight: 500; }
 .privacy ul { margin: 10px 0 0; padding-left: 1.2em; }
 .privacy li { margin: 4px 0; }
-.check { display: flex !important; align-items: center; gap: 10px; cursor: pointer; }
+.form .check { display: flex; align-items: center; gap: 10px; cursor: pointer; }
 .check input { width: 20px; height: 20px; accent-color: var(--forest); margin: 0; }
 
 .submit { border: 0; font: inherit; font-weight: 700; cursor: pointer; width: 100%; padding: 16px; font-size: 17px; }

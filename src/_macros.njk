@@ -26,7 +26,7 @@
         <p>{{ block.text }}</p>
         <a class="button" href="{{ site.instagram_url | safeUrl }}" target="_blank" rel="noopener">インスタを見る</a>
       </div>
-      <div class="insta-grid" aria-label="インスタの写真">
+      <div class="insta-grid" role="group" aria-label="インスタの写真">
         {%- set photos = site.insta_photos or [] %}
         {%- for i in range(0, count) %}
         {%- set p = photos[i] %}
