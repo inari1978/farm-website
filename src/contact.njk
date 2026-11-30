@@ -2,8 +2,8 @@
 {% import "_macros.njk" as m %}
 {% block body %}
 <header class="page-head">
-  <a class="hero-site" href="../">DiDiFarm</a>
-  {{ m.nav(page, root, kitchen) }}
+  {{ m.siteHead(page, root, kitchen) }}
+  <!-- 等高線：山あいの畑らしさを出す飾り（キャッチコピーのないページ用に、低く短くしたもの） -->
   <svg class="contour" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
     <path opacity=".10" d="M0 230 C200 200 330 150 520 140 S860 110 1200 130"/>
     <path opacity=".15" d="M0 255 C220 230 360 180 540 170 S880 140 1200 155"/>
@@ -87,7 +87,7 @@
           </ul>
         </div>
         <p class="demo-note" hidden>※準備中のため、実際には送信されていません。</p>
-        <a class="button" href="../">トップへ戻る</a>
+        <a class="button" href="{{ root }}">トップへ戻る</a>
       </div>
 
     </div>
@@ -95,5 +95,5 @@
 </main>
 {% endblock %}
 {% block scripts %}
-<script type="module" src="../assets/contact.js?v={{ version }}"></script>
+<script type="module" src="{{ root }}assets/contact.js?v={{ version }}"></script>
 {% endblock %}

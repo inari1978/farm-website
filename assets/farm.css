@@ -1,13 +1,47 @@
-/* 色：信州の山の朝（霧・深い緑・苔・空・土） */
+/* DiDiFarm の見た目。並び：色と文字 → 土台 → 共通の部品 → ページごと → フォーム
+   スマホ向け（幅760px以下）の指定は、それぞれのまとまりの直後に置く */
+
+/* ---------- 色と文字 ---------- */
 :root {
+  /* 信州の山の朝（霧・深い緑・苔・土） */
   --mist: #E8EDEA;
   --mist-deep: #D5DED8;
+  --haze: #C9D6D9;
   --forest: #1F3B2D;
   --moss: #5F7D43;
-  --sky: #8EA6B2;
   --soil: #6B5340;
   --ink: #18221D;
   --paper: #F7F9F7;
+  --white: #fff;
+  --lime: #B9CF6A; /* 「いまここ」の印 */
+
+  /* 控えめな文字 */
+  --muted: #5d6a63;
+  --faint: #8A968F;
+  --fainter: #B7C1BB;
+
+  /* 枠線 */
+  --line: #B9C7BF;
+  --line-soft: #CFDAD3;
+
+  /* 注意とエラー */
+  --alert: #A63D2F;
+  --alert-deep: #7A2B21;
+  --alert-bg: #F6E7E4;
+  --note-bg: #F3ECE4;
+  --saturday: #3C6E8F;
+
+  /* 濃い地（畑のこれから・フッター）の上に置く文字と線 */
+  --on-dark: #C9D3CD;
+  --on-dark-soft: #DCE5DF;
+  --on-dark-muted: #B8C7BD;
+  --on-dark-line: #2E3A33;
+
+  /* 上の色を透かしたもの */
+  --paper-line: rgba(247,249,247,.3);
+  --moss-ring: rgba(95,125,67,.35);
+  --forest-faint: rgba(31,59,45,.08);
+  --ink-shadow: rgba(24, 34, 29, .25);
 
   --serif: "Shippori Mincho B1", "Hiragino Mincho ProN", serif;
   --sans: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
@@ -16,6 +50,7 @@
   --measure: 34em;
 }
 
+/* ---------- 土台 ---------- */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -36,29 +71,73 @@ a:focus-visible, button:focus-visible {
   outline-offset: 3px;
 }
 
-/* たたき台の表示（本番では消す） */
-.draft-note {
-  background: var(--soil);
-  color: #fff;
-  font-size: 13px;
-  text-align: center;
-  padding: 6px var(--gutter);
-}
-
-/* ---------- ページが見つからないとき ---------- */
-.hero.not-found { grid-template-columns: 1fr; }
-.not-found h1 {
+section { padding: clamp(64px, 11vw, 120px) var(--gutter); }
+.inner { max-width: 1040px; margin: 0 auto; }
+h2 {
   font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(24px, 4.2vw, 34px);
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  margin: 0 0 1.2em;
   color: var(--forest);
-  font-size: clamp(26px, 5vw, 40px);
-  margin: 0 0 16px;
+}
+p { margin: 0 0 1.2em; max-width: var(--measure); }
+
+/* 見出しは単語の途中で改行しない。
+   対応ブラウザ（Chrome・Edge）は文節で、それ以外は <wbr> の位置で折り返す。
+   word-break を2回書くのは、auto-phrase を知らないブラウザに keep-all を使わせるため */
+h2, h3, main h1 {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  word-break: auto-phrase;
+  text-wrap: balance;
 }
 
-/* ---------- トップ ---------- */
+/* ---------- 共通の部品：ボタン ---------- */
+.button {
+  display: inline-block;
+  background: var(--forest);
+  color: var(--paper);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 999px;
+  margin-top: 8px;
+}
+.button:hover { background: var(--moss); }
+
+/* ---------- 共通の部品：写真 ---------- */
+/* 写真が未設定・読み込み失敗のあいだは、仮置きの枠と「写真：〇〇」の文字を見せる。
+   写真があれば、枠いっぱいに重ねて文字を隠す */
+.photo {
+  position: relative;
+  background:
+    repeating-radial-gradient(circle at 30% 120%, transparent 0 22px, var(--forest-faint) 22px 23px),
+    var(--mist-deep);
+  color: var(--forest);
+  display: flex;
+  align-items: flex-end;
+  padding: 12px 14px;
+  font-size: 13px;
+  border-radius: 4px;
+  overflow: hidden;
+  text-decoration: none;
+}
+.photo::before { content: "写真："; }
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 共通の部品：ページの一番上（サイト名・ナビ・キャッチコピー） ---------- */
 .hero {
   position: relative;
   min-height: min(92vh, 820px);
-  background: linear-gradient(180deg, #C9D6D9 0%, var(--mist) 55%, var(--mist-deep) 100%);
+  background: linear-gradient(180deg, var(--haze) 0%, var(--mist) 55%, var(--mist-deep) 100%);
   overflow: hidden;
   display: grid;
   grid-template-columns: 1fr auto;
@@ -127,46 +206,97 @@ a:focus-visible, button:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) { .hero-copy { animation: none; } }
 
-/* ---------- 共通 ---------- */
-section { padding: clamp(64px, 11vw, 120px) var(--gutter); }
-.inner { max-width: 1040px; margin: 0 auto; }
-h2 {
+/* サイト内ナビ（右上）。「予約する」だけボタンの形にする */
+.site-nav {
+  position: absolute;
+  top: 20px;
+  right: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+  z-index: 1;
+}
+.site-nav a { text-decoration: none; color: var(--forest); }
+.site-nav a[aria-current="page"] { border-bottom: 2px solid var(--moss); }
+.site-nav a.nav-cta {
+  background: var(--forest);
+  color: var(--paper);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-weight: 700;
+}
+.site-nav a.nav-cta:hover { background: var(--moss); }
+
+/* キャッチコピーを置かないページの一番上（お問い合わせ） */
+.page-head {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--haze) 0%, var(--mist) 100%);
+  padding: 96px var(--gutter) 56px;
+}
+.page-head .contour {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 70%;
+  color: var(--forest);
+}
+.page-head .inner { position: relative; max-width: 640px; } /* フォームと左端をそろえる */
+.page-head h1 {
   font-family: var(--serif);
   font-weight: 700;
-  font-size: clamp(24px, 4.2vw, 34px);
-  line-height: 1.5;
-  letter-spacing: 0.08em;
-  margin: 0 0 1.2em;
+  font-size: clamp(28px, 5vw, 44px);
+  letter-spacing: 0.1em;
   color: var(--forest);
+  margin: 0 0 12px;
 }
-p { margin: 0 0 1.2em; max-width: var(--measure); }
+.page-head p { margin: 0; word-break: keep-all; overflow-wrap: anywhere; word-break: auto-phrase; }
 
-/* 見出しは単語の途中で改行しない。
-   対応ブラウザ（Chrome・Edge）は文節で、それ以外は <wbr> の位置で折り返す */
-h2, h3, main h1 {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-  word-break: auto-phrase;
-  text-wrap: balance;
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; justify-items: end; align-content: center; gap: 32px; }
+  .hero-altitude { justify-self: start; }
+  .site-nav { gap: 14px; font-size: 13px; }
+  .site-nav a.nav-cta { padding: 5px 12px; }
 }
 
-
-/* 写真の仮置き */
-.photo {
-  position: relative;
-  background:
-    repeating-radial-gradient(circle at 30% 120%, transparent 0 22px, rgba(31,59,45,.08) 22px 23px),
-    var(--mist-deep);
-  color: var(--forest);
+/* ---------- 共通の部品：フッター ---------- */
+footer {
+  background: var(--ink);
+  color: var(--on-dark);
+  padding: 56px var(--gutter) 40px;
+  font-size: 14px;
+}
+footer .inner {
   display: flex;
-  align-items: flex-end;
-  padding: 12px 14px;
-  font-size: 13px;
-  border-radius: 4px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
 }
-.photo::before { content: "写真："; }
+footer .name {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--paper);
+  margin: 0 0 4px;
+}
+footer p { margin: 0; }
+footer nav a { margin-left: 20px; }
+footer small { display: block; margin-top: 32px; color: var(--faint); }
+/* 一番下の行（© の表記） */
+.footer-sub {
+  border-top: 1px solid var(--on-dark-line);
+  margin-top: 32px;
+  padding-top: 20px;
+  align-items: center;
+}
+.footer-sub small { margin: 0 0 0 auto; }
 
-/* ---------- はじめに ---------- */
+@media (max-width: 760px) {
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  footer nav a { margin: 0; }
+}
+
+/* ---------- 写真と紹介文（各ページの最初の欄） ---------- */
 .intro .inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -181,7 +311,64 @@ h2, h3, main h1 {
   color: var(--forest);
 }
 
-/* ---------- 畑のこれから（順序がある内容なので番号をつける） ---------- */
+@media (max-width: 760px) {
+  .intro .inner { grid-template-columns: 1fr; }
+  .intro .photo { aspect-ratio: 4 / 3; order: -1; }
+}
+
+/* ---------- 「インスタで」の欄（トップ・畑） ---------- */
+.insta { background: var(--mist); }
+.insta .inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.insta-grid .photo { aspect-ratio: 1 / 1; font-size: 12px; padding: 8px; }
+
+@media (max-width: 760px) {
+  .insta .inner { grid-template-columns: 1fr; }
+}
+
+/* ---------- トップ：畑と作り置きへの入口 ---------- */
+.doors .inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.door {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--mist-deep);
+  border-radius: 4px;
+  overflow: hidden;
+}
+a.door:hover { border-color: var(--moss); }
+.door .photo { aspect-ratio: 16 / 9; border-radius: 0; }
+.door-body { padding: 24px 28px 28px; }
+.door h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--forest);
+  margin: 0 0 6px;
+}
+.door p { font-size: 15px; margin: 0 0 12px; }
+.door .go { font-weight: 700; color: var(--moss); font-size: 15px; }
+/* リンクにしていないカード（作り置きの公開前）は「準備中」の色にする */
+div.door .go { color: var(--soil); font-weight: 500; }
+
+@media (max-width: 760px) {
+  .doors .inner { grid-template-columns: 1fr; }
+}
+
+/* ---------- 畑：畑のこれから（順序がある内容なので ol にしている） ---------- */
 .journey { background: var(--forest); color: var(--paper); }
 .journey h2 { color: var(--paper); }
 .journey ol {
@@ -190,7 +377,7 @@ h2, h3, main h1 {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid rgba(247,249,247,.3);
+  border-top: 1px solid var(--paper-line);
 }
 .journey li {
   position: relative;
@@ -207,19 +394,19 @@ h2, h3, main h1 {
   background: var(--forest);
   border: 2px solid var(--paper);
 }
-.journey li.now::before { background: #B9CF6A; border-color: #B9CF6A; }
-.journey .when { font-size: 13px; color: #B8C7BD; display: block; }
+.journey li.now::before { background: var(--lime); border-color: var(--lime); }
+.journey .when { font-size: 13px; color: var(--on-dark-muted); display: block; }
 .journey h3 {
   font-family: var(--serif);
   font-size: 20px;
   margin: 4px 0 8px;
   font-weight: 700;
 }
-.journey li p { font-size: 14px; line-height: 1.8; color: #DCE5DF; }
+.journey li p { font-size: 14px; line-height: 1.8; color: var(--on-dark-soft); }
 .journey .now-label {
   display: inline-block;
   font-size: 12px;
-  background: #B9CF6A;
+  background: var(--lime);
   color: var(--forest);
   padding: 0 8px;
   border-radius: 2px;
@@ -227,7 +414,14 @@ h2, h3, main h1 {
   vertical-align: 2px;
 }
 
-/* ---------- 育てるもの ---------- */
+/* スマホでは横の線を縦の線に替え、上から下へ並べる */
+@media (max-width: 760px) {
+  .journey ol { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--paper-line); margin-left: 6px; }
+  .journey li { padding: 0 0 28px 24px; }
+  .journey li::before { top: 8px; left: -7px; }
+}
+
+/* ---------- 畑：育てる予定の野菜 ---------- */
 .crops ul {
   list-style: none;
   margin: 0;
@@ -245,37 +439,13 @@ h2, h3, main h1 {
 }
 .crops li p { font-size: 14px; line-height: 1.7; margin: 0; }
 .crops .season { font-size: 13px; color: var(--moss); }
-.crops .note { font-size: 13px; color: #5d6a63; margin-top: 28px; }
+.crops .note { font-size: 13px; color: var(--muted); margin-top: 28px; }
 
-/* ---------- 畑の今（インスタ） ---------- */
-.now-insta { background: var(--mist); }
-.now-insta .inner {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
-  gap: clamp(28px, 5vw, 64px);
-  align-items: center;
+@media (max-width: 760px) {
+  .crops ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
 }
-/* 写真を並べず、文字だけを置くとき（作り置きの「料金と対応エリア」） */
-.now-insta .inner.single { display: block; }
-.insta-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-.insta-grid .photo { aspect-ratio: 1 / 1; font-size: 12px; padding: 8px; }
-.button {
-  display: inline-block;
-  background: var(--forest);
-  color: var(--paper);
-  text-decoration: none;
-  font-weight: 700;
-  padding: 14px 28px;
-  border-radius: 999px;
-  margin-top: 8px;
-}
-.button:hover { background: var(--moss); }
 
-/* ---------- これからのこと（作り置き・直売） ---------- */
+/* ---------- 畑：これからはじめること ---------- */
 .next .inner {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -303,84 +473,20 @@ h2, h3, main h1 {
 }
 .next p { font-size: 15px; margin: 0; }
 
-/* ---------- 場所・フッター ---------- */
-footer {
-  background: var(--ink);
-  color: #C9D3CD;
-  padding: 56px var(--gutter) 40px;
-  font-size: 14px;
-}
-footer .inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 24px;
-}
-footer .name {
-  font-family: var(--serif);
-  font-size: 20px;
-  color: var(--paper);
-  margin: 0 0 4px;
-}
-footer p { margin: 0; }
-footer nav a { margin-left: 20px; }
-footer small { display: block; margin-top: 32px; color: #8A968F; }
-
-/* ---------- スマホ ---------- */
 @media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; justify-items: end; align-content: center; gap: 32px; }
-  .hero-altitude { justify-self: start; }
-  .intro .inner, .now-insta .inner, .next .inner { grid-template-columns: 1fr; }
-  .intro .photo { aspect-ratio: 4 / 3; order: -1; }
-  .journey ol { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid rgba(247,249,247,.3); margin-left: 6px; }
-  .journey li { padding: 0 0 28px 24px; }
-  .journey li::before { top: 8px; left: -7px; }
-  .crops ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
-  footer nav a { margin: 0 20px 0 0; }
+  .next .inner { grid-template-columns: 1fr; }
 }
 
-/* ---------- サイト内ナビ（トップ画像の右上） ---------- */
-.site-nav {
-  position: absolute;
-  top: 20px;
-  right: var(--gutter);
-  display: flex;
-  gap: 20px;
-  font-size: 14px;
-  z-index: 1;
+/* ---------- 作り置き：公開前の帯 ---------- */
+.draft-note {
+  background: var(--soil);
+  color: var(--white);
+  font-size: 13px;
+  text-align: center;
+  padding: 6px var(--gutter);
 }
-.site-nav a { text-decoration: none; color: var(--forest); }
-.site-nav a[aria-current="page"] { border-bottom: 2px solid var(--moss); }
 
-/* ---------- トップ：事業の入口 ---------- */
-.doors .inner {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-.door {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  background: var(--paper);
-  border: 1px solid var(--mist-deep);
-  border-radius: 4px;
-  overflow: hidden;
-}
-a.door:hover { border-color: var(--moss); }
-div.door .go { color: var(--soil); font-weight: 500; }
-.door .photo { aspect-ratio: 16 / 9; border-radius: 0; }
-.door-body { padding: 24px 28px 28px; }
-.door h3 {
-  font-family: var(--serif);
-  font-size: 22px;
-  color: var(--forest);
-  margin: 0 0 6px;
-}
-.door p { font-size: 15px; margin: 0 0 12px; }
-.door .go { font-weight: 700; color: var(--moss); font-size: 15px; }
-
-/* ---------- 作り置き：流れ（順番がある内容） ---------- */
+/* ---------- 作り置き：ご利用の流れ（順序がある内容なので番号をつける） ---------- */
 .steps {
   list-style: none;
   margin: 0;
@@ -406,7 +512,12 @@ div.door .go { color: var(--soil); font-weight: 500; }
 .steps h3 { font-size: 17px; margin: 4px 0; color: var(--forest); }
 .steps p { font-size: 14px; line-height: 1.8; margin: 0; }
 
-/* ---------- 作り置き：料金・エリア ---------- */
+@media (max-width: 760px) {
+  .steps { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+}
+
+/* ---------- 作り置き：料金と対応エリア ---------- */
+.price { background: var(--mist); }
 .facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -422,9 +533,13 @@ div.door .go { color: var(--soil); font-weight: 500; }
   font-size: 22px;
   color: var(--forest);
 }
-.facts dd small { display: block; font-family: var(--sans); font-size: 13px; color: #5d6a63; }
+.facts dd small { display: block; font-family: var(--sans); font-size: 13px; color: var(--muted); }
 
-/* ---------- よくある質問 ---------- */
+@media (max-width: 760px) {
+  .facts { grid-template-columns: 1fr; }
+}
+
+/* ---------- 作り置き：よくある質問 ---------- */
 .faq details {
   border-bottom: 1px solid var(--mist-deep);
   padding: 18px 0;
@@ -438,64 +553,11 @@ div.door .go { color: var(--soil); font-weight: 500; }
 }
 .faq details p { margin: 10px 0 0; font-size: 15px; }
 
-/* ---------- フッターの補助リンク ---------- */
-.footer-sub {
-  border-top: 1px solid #2E3A33;
-  margin-top: 32px;
-  padding-top: 20px;
-  align-items: center;
-}
-.footer-sub a { color: #C9D3CD; font-size: 13px; }
-.footer-sub small { margin: 0 0 0 auto; }
-
-@media (max-width: 760px) {
-  .site-nav { gap: 14px; font-size: 13px; }
-  .doors .inner { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
-  .facts { grid-template-columns: 1fr; }
-  footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-  footer nav a { margin: 0; }
-}
-
-/* ---------- 写真（images/ に置くと表示。無ければ仮置きのまま） ---------- */
-.photo { overflow: hidden; text-decoration: none; }
-.photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* ---------- 下層ページの見出し（お問い合わせなど） ---------- */
-.page-head {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, #C9D6D9 0%, var(--mist) 100%);
-  padding: 96px var(--gutter) 56px;
-}
-.page-head .contour {
-  position: absolute;
-  inset: auto 0 0 0;
-  width: 100%;
-  height: 70%;
-  color: var(--forest);
-}
-.page-head .inner { position: relative; max-width: 640px; } /* フォームと左端をそろえる */
-.page-head h1 {
-  font-family: var(--serif);
-  font-weight: 700;
-  font-size: clamp(28px, 5vw, 44px);
-  letter-spacing: 0.1em;
-  color: var(--forest);
-  margin: 0 0 12px;
-}
-.page-head p { margin: 0; word-break: keep-all; overflow-wrap: anywhere; word-break: auto-phrase; }
-
-/* ---------- お問い合わせフォーム ---------- */
+/* ---------- フォーム（お問い合わせ・予約で共通） ---------- */
 .contact .inner { max-width: 640px; }
+/* 送信先が未設定（準備中）のあいだだけ出す注意書き */
 .demo-note {
-  background: #F3ECE4;
+  background: var(--note-bg);
   border-left: 4px solid var(--soil);
   color: var(--soil);
   font-size: 14px;
@@ -511,38 +573,42 @@ div.door .go { color: var(--soil); font-weight: 500; }
   margin-bottom: 8px;
   padding: 0;
 }
+/* 「必須」「任意」の印 */
 .req, .opt {
   font-size: 11px;
   font-weight: 500;
-  color: #fff;
+  color: var(--white);
   background: var(--soil);
   border-radius: 2px;
   padding: 1px 6px;
   margin-left: 8px;
   vertical-align: 2px;
 }
-.opt { color: #5d6a63; background: var(--mist-deep); }
+.opt { color: var(--muted); background: var(--mist-deep); }
 .form input[type="text"],
 .form input[type="email"],
-.form textarea {
+.form textarea,
+.form select {
   width: 100%;
   font: inherit;
   font-size: 16px; /* 16px未満だとiPhoneで入力時に拡大される */
   color: var(--ink);
-  background: #fff;
-  border: 1px solid #B9C7BF;
+  background: var(--white);
+  border: 1px solid var(--line);
   border-radius: 4px;
   padding: 12px 14px;
 }
 .form textarea { resize: vertical; line-height: 1.8; }
-.form input::placeholder, .form textarea::placeholder { color: #8A968F; }
-.form input:focus-visible, .form textarea:focus-visible {
-  outline: 3px solid rgba(95,125,67,.35);
+.form select { height: 50px; }
+.form input::placeholder, .form textarea::placeholder { color: var(--faint); }
+.form input:focus-visible, .form textarea:focus-visible, .form select:focus-visible {
+  outline: 3px solid var(--moss-ring);
   border-color: var(--moss);
 }
-.form .field [aria-invalid="true"] { border-color: #A63D2F; }
-.hint { font-size: 13px; color: #5d6a63; margin: 6px 0 0; text-align: right; max-width: none; }
-.error { color: #A63D2F; font-size: 14px; margin: 6px 0 0; max-width: none; }
+.form .field [aria-invalid="true"] { border-color: var(--alert); }
+.hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; text-align: right; max-width: none; }
+.hint.left { text-align: left; }
+.error { color: var(--alert); font-size: 14px; margin: 6px 0 0; max-width: none; }
 
 /* 種類はボタン風の選択肢にする（スマホで押しやすいように） */
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -550,14 +616,24 @@ div.door .go { color: var(--soil); font-weight: 500; }
 .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .chip span {
   display: inline-block;
-  border: 1px solid #B9C7BF;
-  background: #fff;
+  border: 1px solid var(--line);
+  background: var(--white);
   border-radius: 999px;
   padding: 10px 18px;
   color: var(--ink);
 }
 .chip input:checked + span { background: var(--forest); border-color: var(--forest); color: var(--paper); }
 .chip input:focus-visible + span { outline: 3px solid var(--moss); outline-offset: 2px; }
+
+/* 住所：1つの欄の中に、小さな見出しの入力欄を並べる */
+.form label.sub {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink);
+  margin: 14px 0 6px;
+}
+.form .address legend + .addr-row label.sub { margin-top: 4px; }
+.addr-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 
 /* 迷惑送信よけの欄は画面外に置く */
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -575,10 +651,12 @@ div.door .go { color: var(--soil); font-weight: 500; }
 .form .check { display: flex; align-items: center; gap: 10px; cursor: pointer; }
 .check input { width: 20px; height: 20px; accent-color: var(--forest); margin: 0; }
 
+/* 送信ボタン（.button と一緒に使い、横幅いっぱいにする） */
 .submit { border: 0; font: inherit; font-weight: 700; cursor: pointer; width: 100%; padding: 16px; font-size: 17px; }
 .submit:disabled { opacity: .6; cursor: progress; }
 .form-error { margin-top: 12px; }
 
+/* 送信後の表示 */
 .done { text-align: center; padding: 24px 0; outline: none; }
 .done h2 { margin-bottom: .6em; }
 .done p { margin: 0 auto 1.2em; }
@@ -595,8 +673,10 @@ div.door .go { color: var(--soil); font-weight: 500; }
 .done-help ul { margin: 0; padding-left: 1.2em; }
 .done-help li { margin: 4px 0; }
 
-/* ---------- 作り置きの予約カレンダー ---------- */
+/* ---------- 作り置き：予約カレンダー ---------- */
 .reserve { background: var(--mist); }
+/* 予約欄へ移動したとき、見出しが画面の端に貼りつかないように */
+#reserve { scroll-margin-top: 8px; }
 .reserve-lead { margin-bottom: 28px; word-break: keep-all; overflow-wrap: anywhere; word-break: auto-phrase; }
 .reserve .demo-note { max-width: 46em; }
 .reserve-grid {
@@ -615,8 +695,8 @@ div.door .go { color: var(--soil); font-weight: 500; }
 .cal-nav {
   width: 40px; height: 40px;
   border-radius: 50%;
-  border: 1px solid #B9C7BF;
-  background: #fff;
+  border: 1px solid var(--line);
+  background: var(--white);
   color: var(--forest);
   font-size: 22px;
   line-height: 1;
@@ -624,10 +704,11 @@ div.door .go { color: var(--soil); font-weight: 500; }
 }
 .cal-nav:disabled { opacity: .3; cursor: default; }
 .cal-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.cal-table th { font-size: 12px; font-weight: 500; color: #5d6a63; padding: 4px 0 8px; }
-.cal-table th.sun { color: #A63D2F; }
-.cal-table th.sat { color: #3C6E8F; }
+.cal-table th { font-size: 12px; font-weight: 500; color: var(--muted); padding: 4px 0 8px; }
+.cal-table th.sun { color: var(--alert); }
+.cal-table th.sat { color: var(--saturday); }
 .cal-table td { padding: 2px; text-align: center; }
+/* 日にち。選べる日（◯）だけ button になる */
 .day {
   display: flex;
   flex-direction: column;
@@ -641,22 +722,23 @@ div.door .go { color: var(--soil); font-weight: 500; }
   border: 1px solid transparent;
   background: none;
   font: inherit;
-  color: #8A968F;
+  color: var(--faint);
 }
 .day .num { font-size: 13px; line-height: 1; }
 .day .mark { font-size: 15px; line-height: 1; }
-button.day { cursor: pointer; color: var(--ink); background: #fff; border-color: #CFDAD3; }
+button.day { cursor: pointer; color: var(--ink); background: var(--white); border-color: var(--line-soft); }
 button.day:hover { border-color: var(--moss); }
 button.day.picked { background: var(--forest); border-color: var(--forest); color: var(--paper); }
 button.day.picked .mark { color: var(--paper); }
 .mark.open { color: var(--moss); font-weight: 700; }
-.mark.full { color: #A63D2F; }
-.mark.none { color: #B7C1BB; }
-.cal-legend { font-size: 13px; color: #5d6a63; margin: 12px 0 0; max-width: none; }
+.mark.full { color: var(--alert); }
+.mark.none { color: var(--fainter); }
+.cal-legend { font-size: 13px; color: var(--muted); margin: 12px 0 0; max-width: none; }
 .cal-legend .mark { margin-right: 2px; }
 .cal-status { font-size: 14px; color: var(--soil); margin: 8px 0 0; max-width: none; }
 
-.step-hint p { color: #5d6a63; margin: 0; }
+/* 時間を選ぶ → 入力する */
+.step-hint p { color: var(--muted); margin: 0; }
 .pick-title { font-family: var(--serif); font-size: 19px; color: var(--forest); margin: 0 0 14px; outline: none; }
 .slots { display: grid; gap: 10px; }
 .slot {
@@ -668,13 +750,13 @@ button.day.picked .mark { color: var(--paper); }
   font: inherit;
   font-size: 17px;
   color: var(--ink);
-  background: #fff;
-  border: 1px solid #B9C7BF;
+  background: var(--white);
+  border: 1px solid var(--line);
   border-radius: 6px;
   cursor: pointer;
 }
 .slot:hover { border-color: var(--moss); }
-.slot.full { cursor: default; color: #8A968F; background: var(--mist); }
+.slot.full { cursor: default; color: var(--faint); background: var(--mist); }
 .picked-slot {
   font-family: var(--serif);
   font-size: 19px;
@@ -686,7 +768,6 @@ button.day.picked .mark { color: var(--paper); }
   max-width: none;
   outline: none;
 }
-.hint.left { text-align: left; }
 .text-button {
   display: block;
   margin: 12px auto 0;
@@ -698,10 +779,11 @@ button.day.picked .mark { color: var(--paper); }
   text-decoration: underline;
   cursor: pointer;
 }
+/* ほかの人に先に取られたときの知らせ */
 .taken-note {
-  background: #F6E7E4;
-  border-left: 4px solid #A63D2F;
-  color: #7A2B21;
+  background: var(--alert-bg);
+  border-left: 4px solid var(--alert);
+  color: var(--alert-deep);
   font-size: 14px;
   padding: 10px 14px;
   margin: 0 0 16px;
@@ -715,40 +797,7 @@ button.day.picked .mark { color: var(--paper); }
   .day .num { font-size: 12px; }
 }
 
-/* ---------- 予約：住所の入力欄 ---------- */
-.form label.sub {
-  font-weight: 500;
-  font-size: 14px;
-  color: var(--ink);
-  margin: 14px 0 6px;
-}
-.form .address legend + .addr-row label.sub { margin-top: 4px; }
-.addr-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
-.form select {
-  width: 100%;
-  font: inherit;
-  font-size: 16px;
-  color: var(--ink);
-  background: #fff;
-  border: 1px solid #B9C7BF;
-  border-radius: 4px;
-  padding: 12px 14px;
-  height: 50px;
-}
-.form select:focus-visible { outline: 3px solid rgba(95,125,67,.35); border-color: var(--moss); }
-
-/* ---------- 予約へのボタン ---------- */
-.site-nav { align-items: center; }
-.site-nav a.nav-cta {
-  background: var(--forest);
-  color: var(--paper);
-  border-radius: 999px;
-  padding: 6px 16px;
-  font-weight: 700;
-}
-.site-nav a.nav-cta:hover { background: var(--moss); }
-
-/* スマホだけ、画面の下に固定して出す */
+/* 予約欄へのボタン。スマホだけ、画面の下に固定して出す */
 .sticky-cta { display: none; }
 @media (max-width: 760px) {
   .sticky-cta:not([hidden]) {
@@ -765,9 +814,15 @@ button.day.picked .mark { color: var(--paper); }
     font-weight: 700;
     padding: 15px;
     border-radius: 999px;
-    box-shadow: 0 6px 18px rgba(24, 34, 29, .25);
+    box-shadow: 0 6px 18px var(--ink-shadow);
   }
-  .site-nav a.nav-cta { padding: 5px 12px; }
 }
-/* 予約欄へ移動したとき、見出しが画面の端に貼りつかないように */
-#reserve { scroll-margin-top: 8px; }
+
+/* ---------- ページが見つからないとき ---------- */
+.hero.not-found { grid-template-columns: 1fr; }
+.not-found h1 {
+  font-family: var(--serif);
+  font-size: clamp(26px, 5vw, 40px);
+  color: var(--forest);
+  margin: 0 0 16px;
+}

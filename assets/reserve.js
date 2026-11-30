@@ -6,8 +6,9 @@ import { EMAIL_PATTERN, createValidator, isBot, setBusy, showDemoNotes, wait } f
 const ENDPOINT = "";
 const isDemo = ENDPOINT === "";
 
-// 受け付ける期間：今月と来月。直前の予約は受けない（何日前まで受け付けるか）
+// カレンダーに出す期間：今月から何か月先までか（1 なら今月と来月。それより先の枠は、シートに入れてあっても出ない）
 const MONTHS_AHEAD = 1;
+// 直前の予約は受けない：何日前まで受け付けるか（受け口 reserve.gs の LEAD_DAYS と同じ値にする）
 const LEAD_DAYS = 2;
 
 const $ = (id) => document.getElementById(id);
@@ -31,6 +32,8 @@ let shown = new Date(firstMonth);
 let slotsByDate = {};   // { "2026-11-08": [{ id, date, start, end, open }] }
 let pickedDate = null;
 let pickedSlot = null;
+// 見本で「ほかの人が先に取った」ことにする枠（満席だったときの表示を確かめられるようにする）
+let demoTakenId = null;
 
 if (isDemo) showDemoNotes();
 
@@ -44,6 +47,8 @@ async function loadSlots() {
     const slots = isDemo ? demoSlots(from, to) : await fetchSlots(from, to);
     slotsByDate = {};
     for (const s of slots) (slotsByDate[s.date] ||= []).push(s);
+    // 最初に◯だった枠を1つだけ選ぶ。申し込みのたびに選び直すと、上から順に試す人は何度やっても取れない
+    if (isDemo) demoTakenId = slots.find((s) => s.open)?.id ?? null;
     $("cal-status").textContent = "";
     // 最初に開いたときは、◯の日がある最初の月を出す（今月が埋まっていれば来月から見せる）
     const firstOpen = Object.keys(slotsByDate).sort().find((date) => dayState(date) === "open");
@@ -191,14 +196,10 @@ const validate = createValidator(form, [
   { id: "agree", ok: () => f["agree"].checked },
 ], "re-");
 
-// 見本では、最初に◯になっている枠を「ほかの人が先に取った」枠として扱い、
-// 満席だったときの表示を確かめられるようにする
-const demoTakenId = () => Object.values(slotsByDate).flat().find((s) => s.open)?.id;
-
 async function send(payload) {
   if (isDemo) {
     await wait(700);
-    return payload.slotId === demoTakenId() ? { ok: false, reason: "taken" } : { ok: true };
+    return payload.slotId === demoTakenId ? { ok: false, reason: "taken" } : { ok: true };
   }
   // text/plain で送ると、Apps Script でも応答（取れたか・埋まっていたか）を読める
   const res = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(payload) });
@@ -269,7 +270,10 @@ if (sticky && "IntersectionObserver" in window) {
   const watched = [$("reserve"), document.querySelector("footer")];
   const visible = new Set();
   const io = new IntersectionObserver((entries) => {
-    for (const en of entries) en.isIntersecting ? visible.add(en.target) : visible.delete(en.target);
+    for (const en of entries) {
+      if (en.isIntersecting) visible.add(en.target);
+      else visible.delete(en.target);
+    }
     const reserveTop = $("reserve").getBoundingClientRect().top;
     sticky.hidden = visible.size > 0 || reserveTop < 0;
   });

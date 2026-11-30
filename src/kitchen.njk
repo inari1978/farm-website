@@ -6,19 +6,7 @@
 <div class="draft-note">たたき台です。このページは準備中のため、公開時まで非公開にします。</div>
 {%- endif %}
 
-<header class="hero">
-  <a class="hero-site" href="../">DiDiFarm</a>
-  {{ m.nav(page, root, kitchen) }}
-
-  <svg class="contour" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
-    <path opacity=".10" d="M0 520 C200 470 330 380 520 360 S860 300 1200 330"/>
-    <path opacity=".14" d="M0 540 C220 500 360 420 540 400 S880 350 1200 370"/>
-    <path opacity=".18" d="M0 560 C240 530 390 460 560 440 S900 400 1200 410"/>
-    <path opacity=".22" d="M0 578 C260 556 420 500 580 482 S920 448 1200 452"/>
-  </svg>
-
-  {{ m.heroText(c.hero) }}
-</header>
+{{ m.hero(page, root, kitchen, c.hero) }}
 
 <main>
 
@@ -44,8 +32,8 @@
     </div>
   </section>
 
-  <section class="now-insta" aria-labelledby="facts-title">
-    <div class="inner single">
+  <section class="price" aria-labelledby="facts-title">
+    <div class="inner">
       <h2 id="facts-title">料金と<wbr>対応エリア</h2>
       <dl class="facts">
         {%- for fact in c.facts %}
@@ -161,7 +149,7 @@
             </div>
 
             <div class="field privacy">
-              <label class="check"><input type="checkbox" name="agree" id="r-agree" required><span><a href="../contact/#privacy" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する</span></label>
+              <label class="check"><input type="checkbox" name="agree" id="r-agree" required><span><a href="{{ root }}contact/#privacy" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する</span></label>
               <p class="error" id="re-agree" hidden>申し込むには、同意にチェックを入れてください。</p>
             </div>
 
@@ -187,5 +175,5 @@
 <a class="sticky-cta" id="sticky-cta" href="#reserve" hidden>空き状況を見て予約する</a>
 {% endblock %}
 {% block scripts %}
-<script type="module" src="../assets/reserve.js?v={{ version }}"></script>
+<script type="module" src="{{ root }}assets/reserve.js?v={{ version }}"></script>
 {% endblock %}
