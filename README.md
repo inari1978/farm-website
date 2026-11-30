@@ -19,10 +19,11 @@ DiDiFarm のホームページ（GitHub Pages で公開）。
 |---|---|
 | `content/` | ページの文字と写真のパス（編集画面が書き換える） |
 | `src/` | ページのひな形（デザイン）。`{{ }}` の部分に `content/` の文字が入る |
-| `assets/` | CSS・JS・アイコン |
+| `assets/` | CSS・JS・アイコン。`form.js` はお問い合わせと予約のフォームで共通に使う部品 |
 | `images/` | 写真 |
-| `scripts/build.mjs` | `src/` と `content/` から `_site/` にサイトを組み立てる |
-| `.github/workflows/deploy.yml` | main に変更が入るたびに、写真の縮小 → 組み立て → 公開 |
+| `scripts/build.mjs` | `src/` と `content/` から `_site/` にサイトを組み立てる（公開URLもここ） |
+| `eslint.config.mjs` | JavaScript の書き方の自動チェックの設定 |
+| `.github/workflows/deploy.yml` | main に変更が入るたびに、書き方のチェック → 写真の縮小 → 組み立て → 公開 |
 
 使っている言語：HTML（Nunjucks のひな形）・CSS・JavaScript。サーバーで動くプログラム（PHP など）やデータベースはない。
 
@@ -30,10 +31,10 @@ DiDiFarm のホームページ（GitHub Pages で公開）。
 
 - GitHub の Settings → Pages の Source は **GitHub Actions**。「Deploy from a branch」に戻すと、このリポジトリがそのまま公開され、トップに README が出る
 - 公開をやり直すとき：Actions → Deploy → Run workflow
-- デザインやしくみ（`src/`・`assets/`・`scripts/`）の変更はプルリクエストで。プルリクエストでは組み立てられるかだけを確かめ、公開はしない
-- CSS・JS の `?v=` の番号は公開のたびに自動で新しくなる
+- デザインやしくみ（`src/`・`assets/`・`scripts/`）の変更はプルリクエストで。プルリクエストでは書き方のチェックと、組み立てられるかだけを確かめ、公開はしない
+- CSS・JS の `?v=` の番号は公開のたびに自動で新しくなる（404ページも含む）
 
-手元で確かめるとき：`npm ci && npm run build` で `_site/` ができる。
+手元で確かめるとき（Node.js 22 以上）：`npm ci && npm run lint && npm run build` で `_site/` ができる。
 
 - 写真の置き方：`images/README.md`
 - 仕様書・運用ガイドは非公開のリポジトリで管理しています。

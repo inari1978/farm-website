@@ -1,0 +1,11 @@
+{% extends "_base.njk" %}
+{# どの階層のURLからでも表示されるため、root には公開URLからの絶対パスが入る（scripts/build.mjs） #}
+{% block body %}
+<main class="hero not-found">
+  <div>
+    <h1>ページが<wbr>見つかりません</h1>
+    <p>URLが変わったか、ページがなくなった可能性があります。</p>
+    <a class="button" href="{{ root }}">トップへ戻る</a>
+  </div>
+</main>
+{% endblock %}

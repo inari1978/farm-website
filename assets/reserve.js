@@ -1,4 +1,6 @@
 // 作り置きの予約カレンダー
+import { EMAIL_PATTERN, createValidator, isBot, setBusy, showDemoNotes, wait } from "./form.js";
+
 // 送信先：予約用の Google Apps Script のウェブアプリのURLを入れる。
 // 空のあいだは見本の空き状況で動き、申し込んでも送らない
 const ENDPOINT = "";
@@ -30,9 +32,7 @@ let slotsByDate = {};   // { "2026-11-08": [{ id, date, start, end, open }] }
 let pickedDate = null;
 let pickedSlot = null;
 
-if (isDemo) {
-  document.querySelectorAll(".demo-note").forEach((el) => { el.hidden = false; });
-}
+if (isDemo) showDemoNotes();
 
 // ---------- 空き状況の読み込み ----------
 
@@ -173,16 +173,6 @@ $("back-to-time").addEventListener("click", () => pickDate(pickedDate));
 
 const form = $("reserve-form");
 const f = form.elements;
-const submit = form.querySelector(".submit");
-const rules = [
-  { id: "name", ok: () => f["name"].value.trim() !== "" },
-  { id: "email", ok: () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f["email"].value.trim()) },
-  { id: "postal", ok: () => f["postal"].value.trim() === "" || /^\d{3}-?\d{4}$/.test(toHalf(f["postal"].value.trim())) },
-  { id: "pref", ok: () => f["pref"].value !== "" },
-  { id: "city", ok: () => f["city"].value.trim() !== "" },
-  { id: "line1", ok: () => f["line1"].value.trim() !== "" },
-  { id: "agree", ok: () => f["agree"].checked },
-];
 
 // 全角の数字やハイフンで入力されても受け付ける
 const toHalf = (v) => v.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/[－ー‐−]/g, "-");
@@ -191,29 +181,15 @@ const formatPostal = (v) => {
   return digits ? `${digits.slice(0, 3)}-${digits.slice(3)}` : "";
 };
 
-function showError(id, on) {
-  $("re-" + id).hidden = !on;
-  f[id].setAttribute("aria-invalid", on ? "true" : "false");
-}
-
-function validate() {
-  let first = null;
-  for (const r of rules) {
-    const ok = r.ok();
-    showError(r.id, !ok);
-    if (!ok && !first) first = f[r.id];
-  }
-  if (first) first.focus();
-  return first === null;
-}
-
-// select は input ではなく change で知らせるので、両方で消す
-const clearOnFix = (e) => {
-  const r = rules.find((x) => x.id === e.target.name);
-  if (r && r.ok()) showError(r.id, false);
-};
-form.addEventListener("input", clearOnFix);
-form.addEventListener("change", clearOnFix);
+const validate = createValidator(form, [
+  { id: "name", ok: () => f["name"].value.trim() !== "" },
+  { id: "email", ok: () => EMAIL_PATTERN.test(f["email"].value.trim()) },
+  { id: "postal", ok: () => f["postal"].value.trim() === "" || /^\d{3}-?\d{4}$/.test(toHalf(f["postal"].value.trim())) },
+  { id: "pref", ok: () => f["pref"].value !== "" },
+  { id: "city", ok: () => f["city"].value.trim() !== "" },
+  { id: "line1", ok: () => f["line1"].value.trim() !== "" },
+  { id: "agree", ok: () => f["agree"].checked },
+], "re-");
 
 // 見本では、最初に◯になっている枠を「ほかの人が先に取った」枠として扱い、
 // 満席だったときの表示を確かめられるようにする
@@ -221,12 +197,27 @@ const demoTakenId = () => Object.values(slotsByDate).flat().find((s) => s.open)?
 
 async function send(payload) {
   if (isDemo) {
-    await new Promise((r) => setTimeout(r, 700));
+    await wait(700);
     return payload.slotId === demoTakenId() ? { ok: false, reason: "taken" } : { ok: true };
   }
   // text/plain で送ると、Apps Script でも応答（取れたか・埋まっていたか）を読める
   const res = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(payload) });
   return res.json();
+}
+
+// ほかの人が先に取っていた。空き状況を読み直して、時間か日にちを選び直してもらう
+async function handleTaken() {
+  pickedSlot.open = false;
+  if (!isDemo) await loadSlots();
+  if (dayState(pickedDate) === "open") {
+    pickDate(pickedDate);
+    $("taken-note").hidden = false;
+  } else {
+    pickedDate = null;
+    renderCalendar();
+    show("hint");
+    $("taken-note-day").hidden = false;
+  }
 }
 
 form.addEventListener("submit", async (e) => {
@@ -244,39 +235,27 @@ form.addEventListener("submit", async (e) => {
     building: f["line2"].value.trim(),
     note: f["note"].value.trim(),
   };
-  const isBot = f["website"].value !== "";
 
-  submit.disabled = true;
-  submit.textContent = "申し込んでいます…";
+  const restore = setBusy(form.querySelector(".submit"), "申し込んでいます…");
   try {
-    const result = isBot ? { ok: true } : await send(payload);
+    // 自動送信には、受け付けたふりだけする
+    const result = isBot(form) ? { ok: true } : await send(payload);
     if (result.ok) {
       $("done-picked").textContent = $("picked").textContent;
       show("done");
       $("reserve-done").focus();
-      if (isDemo) pickedSlot.open = false;
+      // 取った枠は、読み直さなくてもすぐ×にする
+      pickedSlot.open = false;
       renderCalendar();
     } else if (result.reason === "taken") {
-      // ほかの人が先に取っていた。空き状況を読み直して、時間か日にちを選び直してもらう
-      pickedSlot.open = false;
-      if (!isDemo) await loadSlots();
-      if (dayState(pickedDate) === "open") {
-        pickDate(pickedDate);
-        $("taken-note").hidden = false;
-      } else {
-        pickedDate = null;
-        renderCalendar();
-        show("hint");
-        $("taken-note-day").hidden = false;
-      }
+      await handleTaken();
     } else {
       $("re-send").hidden = false;
     }
   } catch {
     $("re-send").hidden = false;
   } finally {
-    submit.disabled = false;
-    submit.textContent = "この内容で仮予約する";
+    restore();
   }
 });
 

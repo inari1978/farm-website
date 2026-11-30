@@ -10,7 +10,7 @@
 {%- endif %}
 <link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
 {%- if ogp %}
-<!-- SNSで共有したときの表示（公開URLが変わったら scripts/build.mjs の SITE_URL を直す） -->
+<!-- SNSで共有したときの表示（公開URLは scripts/build.mjs の SITE_URL） -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description }}">

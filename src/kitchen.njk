@@ -45,7 +45,7 @@
   </section>
 
   <section class="now-insta" aria-labelledby="facts-title">
-    <div class="inner" style="display:block">
+    <div class="inner single">
       <h2 id="facts-title">料金と<wbr>対応エリア</h2>
       <dl class="facts">
         {%- for fact in c.facts %}
@@ -77,7 +77,7 @@
 
       <div class="reserve-grid">
         <!-- ① 日にちを選ぶ -->
-        <div class="cal" aria-label="予約カレンダー">
+        <div class="cal" role="group" aria-label="予約カレンダー">
           <div class="cal-head">
             <button type="button" class="cal-nav" id="cal-prev" aria-label="前の月">‹</button>
             <h3 id="cal-title" aria-live="polite">　</h3>
@@ -187,5 +187,5 @@
 <a class="sticky-cta" id="sticky-cta" href="#reserve" hidden>空き状況を見て予約する</a>
 {% endblock %}
 {% block scripts %}
-<script src="../assets/reserve.js?v={{ version }}"></script>
+<script type="module" src="../assets/reserve.js?v={{ version }}"></script>
 {% endblock %}
