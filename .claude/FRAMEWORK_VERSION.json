@@ -1,11 +1,17 @@
 {
   "source": "inari1978/ClaudeCode-skills",
   "commit": "f8b8cb8984d8dbbb211c1ff2f49a0f1708000bad",
-  "installed_at": "2026-12-02T04:45:00+00:00",
+  "installed_at": "2026-12-02T04:50:00+00:00",
   "mode": "selective",
   "skills": [
     "1500-document-review",
+    "1600-test-policy",
     "1601-test-common",
+    "1602-test-master-plan",
+    "1603-test-plan-unit",
+    "1604-test-plan-integration",
+    "1605-test-plan-system",
+    "1606-test-plan-acceptance",
     "1607-detailed-design-test",
     "1620-test-completion-report"
   ],
