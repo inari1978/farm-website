@@ -16,8 +16,9 @@ Claude Code でこのサイトを直すときに使う、レビュー役とス�
 | スキル | 用途 | 出典・ライセンス |
 |---|---|---|
 | `skills/webapp-testing` | Playwright でページを実際に開いて表示確認・スクリーンショット | https://github.com/anthropics/skills （コミット 8a1541c）。Apache License 2.0（`LICENSE.txt`） |
-| `skills/1600-detailed-design-test` | テスト計画・テスト観点・テストケースを作る（「テスト計画」「テストケース」等で起動） | ClaudeCode-skills（`FRAMEWORK_VERSION.json`） |
+| `skills/1607-detailed-design-test` | テスト観点・テストケースを作る（「テストケース」「テスト仕様」等で起動） | ClaudeCode-skills（`FRAMEWORK_VERSION.json`） |
+| `skills/1601-test-common` | テスト文書の共通定義（テストレベル、ケースの網羅基準、品質目標の決め方）。1607・1620 が読む部品で、単独では呼ばない | 同上 |
 | `skills/1620-test-completion-report` | テスト結果をまとめ、公開してよいかを判定する（「テスト完了報告」等で起動） | 同上 |
 | `skills/1500-document-review` | 文書を複数の視点でレビューし、指摘を Must／Should／Nice に分ける（「レビューして」等で起動） | 同上 |
 
-ClaudeCode-skills 由来のものは、サイトに必要な一部だけを入れている。1500 は他のレビュー役（PM・TechLead 等）にも触れるが、このリポジトリにあるのは customer・designer・qa の3つだけなので、その3つでレビューする。customer はサイト訪問者向けに書き換えた版で、導入元の版では上書きしない。
+ClaudeCode-skills 由来のものは、サイトに必要な一部だけを入れている。1500 は他のレビュー役（PM・TechLead 等）にも触れるが、このリポジトリにあるのは customer・designer・qa の3つだけなので、その3つでレビューする。customer はサイト訪問者向けに書き換えた版で、導入元の版では上書きしない。`skills/1100-project-plan/references/pm-practice-checklist.md` は、1500 のゲートチェックが参照する資料だけを置いたもので、計画書のスキル本体は入れていない。
