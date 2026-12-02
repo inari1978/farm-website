@@ -1,0 +1,22 @@
+{
+  "source": "inari1978/ClaudeCode-skills",
+  "commit": "930eefe719c86de55fdd9a36aa606eef08529cbc",
+  "installed_at": "2026-12-02T02:05:00+00:00",
+  "mode": "selective",
+  "skills": [
+    "1500-document-review",
+    "1600-detailed-design-test",
+    "1620-test-completion-report"
+  ],
+  "also": [
+    "agents/designer-reviewer.md",
+    "agents/qa-reviewer.md",
+    "personas/designer",
+    "personas/qa"
+  ],
+  "local": [
+    "agents/customer-reviewer.md・personas/customer（サイト訪問者向けに書き換え済み。導入元の更新では上書きしない）",
+    "skills/webapp-testing（anthropics/skills 由来）"
+  ],
+  "excluded": "上記以外のスキル・Agent・ペルソナ・テンプレート、.claude/CLAUDE.md（公開リポジトリのため必要最小限に限定。作業の前提はリポジトリ直下の CLAUDE.md）"
+}
