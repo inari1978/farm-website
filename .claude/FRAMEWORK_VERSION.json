@@ -1,18 +1,20 @@
 {
   "source": "inari1978/ClaudeCode-skills",
-  "commit": "930eefe719c86de55fdd9a36aa606eef08529cbc",
-  "installed_at": "2026-12-02T02:05:00+00:00",
+  "commit": "f8b8cb8984d8dbbb211c1ff2f49a0f1708000bad",
+  "installed_at": "2026-12-02T04:45:00+00:00",
   "mode": "selective",
   "skills": [
     "1500-document-review",
-    "1600-detailed-design-test",
+    "1601-test-common",
+    "1607-detailed-design-test",
     "1620-test-completion-report"
   ],
   "also": [
     "agents/designer-reviewer.md",
     "agents/qa-reviewer.md",
     "personas/designer",
-    "personas/qa"
+    "personas/qa",
+    "skills/1100-project-plan/references/pm-practice-checklist.md（スキル本体は除外。1500 のゲートチェックから参照される資料だけを置く）"
   ],
   "local": [
     "agents/customer-reviewer.md・personas/customer（サイト訪問者向けに書き換え済み。導入元の更新では上書きしない）",
