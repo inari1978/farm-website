@@ -38,11 +38,8 @@
     <nav aria-label="フッターのリンク">
       <a href="{{ root or './' }}"{% if page == 'top' %} aria-current="page"{% endif %}>トップ</a>
       <a href="{{ root }}farm/"{% if page == 'farm' %} aria-current="page"{% endif %}>長野の畑</a>
-      {%- if kitchen.published or page == 'kitchen' %}
-      <a href="{{ root }}kitchen/"{% if page == 'kitchen' %} aria-current="page"{% endif %}>作り置き</a>
-      {%- endif %}
-      {%- if kitchen.published %}
-      <a class="nav-cta" href="{{ root }}kitchen/#reserve">予約する</a>
+      {%- if kitchenUrl %}
+      <a href="{{ kitchenUrl }}">作り置き</a>
       {%- endif %}
       <a href="{{ site.instagram_url | safeUrl }}" target="_blank" rel="noopener">インスタ</a>
       <a href="{{ root }}contact/"{% if page == 'contact' %} aria-current="page"{% endif %}>お問い合わせ</a>

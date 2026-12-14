@@ -81,6 +81,13 @@ content:
         label: SNSでURLを送ったときの画像
         description: 横長（1200×630px くらい）
         type: image
+      - name: kitchen_site_url
+        label: 作り置きのサイトのURL
+        description: 入れると、トップのカード・メニュー・畑のページから作り置きのサイトへリンクします。空のあいだは「準備中」と出します（作り置きのサイトを公開してから入れてください）
+        type: string
+        pattern:
+          regex: ^(https?://\S+)?$
+          message: https:// から始まるURLを入れるか、空にしてください
       - name: insta_photos
         label: インスタの写真
         description: トップは最初の3枚、畑のページは最初の6枚を使います（正方形がおすすめ）
@@ -213,65 +220,5 @@ content:
             label: 説明
             type: text
           - name: kitchen_link
-            label: 「くわしく見る」で作り置きのページへつなぐ（作り置きのページを公開したときだけ表示）
+            label: 「くわしく見る」で作り置きのサイトへつなぐ（サイト共通の「作り置きのサイトのURL」を入れたときだけ表示）
             type: boolean
-
-  - name: kitchen
-    label: 作り置き
-    type: file
-    path: content/kitchen.yml
-    format: yaml
-    fields:
-      - name: published
-        label: このページを公開する
-        description: オフのあいだは、どのページからもリンクせず、検索にも載せません
-        type: boolean
-      - name: hero
-        component: hero
-      - name: intro
-        label: 「どんなサービスか」
-        component: intro
-      - name: steps
-        label: ご利用の流れ
-        type: object
-        list:
-          collapsible:
-            summary: "{index}. {title}"
-        fields:
-          - name: title
-            label: 見出し
-            type: string
-          - name: text
-            label: 説明
-            type: text
-      - name: facts
-        label: 料金と対応エリア
-        type: object
-        list:
-          collapsible:
-            summary: "{label}"
-        fields:
-          - name: label
-            label: 項目
-            description: 例：料金
-            type: string
-          - name: value
-            label: 内容（大きな文字）
-            description: 例：〇〇円〜
-            type: string
-          - name: note
-            label: 補足（小さな文字）
-            type: string
-      - name: faq
-        label: よくある質問
-        type: object
-        list:
-          collapsible:
-            summary: "{question}"
-        fields:
-          - name: question
-            label: 質問
-            type: string
-          - name: answer
-            label: 答え
-            type: text

@@ -14,17 +14,14 @@ const BASE_PATH = new URL(SITE_URL).pathname;
 
 const PAGES = [
   { page: "top", template: "index.njk", out: "index.html", root: "",
-    title: "DiDiFarm｜長野の畑と、畑の野菜の作り置き",
-    description: "長野の畑で野菜を育て、東京・神奈川のご家庭でその野菜の作り置きをつくります。" },
+    title: "DiDiFarm｜長野の畑",
+    description: "長野の畑で野菜を育てています。東京と長野の二拠点で、ゼロから畑をはじめます。" },
   { page: "farm", template: "farm.njk", out: "farm/index.html", root: "../",
     title: "長野の畑｜DiDiFarm",
     description: "東京と長野の二拠点で、ゼロから畑をはじめます。" },
-  { page: "kitchen", template: "kitchen.njk", out: "kitchen/index.html", root: "../",
-    title: "畑の野菜で作り置き｜DiDiFarm",
-    description: "長野の畑で育てた野菜を持って、東京・神奈川のご家庭で作り置きをつくります。" },
   { page: "contact", template: "contact.njk", out: "contact/index.html", root: "../",
     title: "お問い合わせ｜DiDiFarm",
-    description: "DiDiFarmへのお問い合わせはこちらから。畑の野菜や作り置きについて、お気軽にどうぞ。",
+    description: "DiDiFarmへのお問い合わせはこちらから。畑や野菜について、お気軽にどうぞ。",
     // 送信先（Googleスプレッドシート）とつなぐまでは検索に載せない
     noindex: true, ogp: false },
   // どの階層のURLからでも表示されるため、リンクは公開URLからの絶対パスにする
@@ -35,9 +32,14 @@ const PAGES = [
 ];
 
 const content = {};
-for (const name of ["site", "top", "farm", "kitchen"]) {
+for (const name of ["site", "top", "farm"]) {
   content[name] = yaml.load(fs.readFileSync(path.join(ROOT, "content", `${name}.yml`), "utf8")) ?? {};
 }
+
+// 作り置きは別のサイト（別のリポジトリ）。URLが入っているときだけリンクし、空のあいだは「準備中」と出す。
+// 入力ミスでおかしなリンクを出さないよう、http(s) のURLだけを使う
+const kitchenUrl = /^https?:\/\/[^\s"'<>]+$/.test(String(content.site.kitchen_site_url ?? "").trim())
+  ? String(content.site.kitchen_site_url).trim() : "";
 
 const escapeHtml = (s) => nunjucks.lib.escape(String(s ?? ""));
 const safeHtml = (html) => new nunjucks.runtime.SafeString(html);
@@ -93,7 +95,8 @@ for (const p of PAGES) {
   const html = env.render(p.template, {
     ...content,
     ...p,
-    noindex: p.noindex ?? (p.page === "kitchen" && !content.kitchen.published),
+    noindex: p.noindex ?? false,
+    kitchenUrl,
     ogp: p.ogp ?? true,
     path: p.out.replace(/index\.html$/, ""),
     siteUrl: SITE_URL,

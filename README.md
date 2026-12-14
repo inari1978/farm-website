@@ -1,6 +1,6 @@
 # farm-website
 
-DiDiFarm のホームページ（GitHub Pages で公開）。
+DiDiFarm（長野の畑）のホームページ（GitHub Pages で公開）。作り置きのサイトは別のリポジトリ（非公開）で管理し、この畑のサイトからは編集画面の「サイト共通」→「作り置きのサイトのURL」でリンクする。
 
 - ホームページ：https://inari1978.github.io/farm-website/
 - 文字・写真の編集画面：https://app.pagescms.org/inari1978/farm-website/main （ログインが必要）
@@ -19,7 +19,7 @@ DiDiFarm のホームページ（GitHub Pages で公開）。
 |---|---|
 | `content/` | ページの文字と写真のパス（編集画面が書き換える） |
 | `src/` | ページのひな形（デザイン）。`{{ }}` の部分に `content/` の文字が入る |
-| `assets/` | CSS・JS・アイコン。`form.js` はお問い合わせと予約のフォームで共通に使う部品 |
+| `assets/` | CSS・JS・アイコン。`form.js` はお問い合わせのフォームが使う部品（作り置きのサイトの予約フォームと同じもの） |
 | `images/` | 写真 |
 | `scripts/build.mjs` | `src/` と `content/` から `_site/` にサイトを組み立てる（公開URLもここ） |
 | `eslint.config.mjs` | JavaScript の書き方の自動チェックの設定 |

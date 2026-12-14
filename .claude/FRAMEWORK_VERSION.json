@@ -1,7 +1,7 @@
 {
   "source": "inari1978/ClaudeCode-skills",
-  "commit": "f8b8cb8984d8dbbb211c1ff2f49a0f1708000bad",
-  "installed_at": "2026-12-02T04:50:00+00:00",
+  "commit": "0d2f2beaadfff3c1e411c286528b294f88b3392e",
+  "installed_at": "2026-12-14T00:00:00+00:00",
   "mode": "selective",
   "skills": [
     "1500-document-review",
@@ -13,18 +13,21 @@
     "1605-test-plan-system",
     "1606-test-plan-acceptance",
     "1607-detailed-design-test",
-    "1620-test-completion-report"
+    "1620-test-completion-report",
+    "1313-migration-plan"
   ],
   "also": [
     "agents/designer-reviewer.md",
     "agents/qa-reviewer.md",
     "personas/designer",
     "personas/qa",
-    "skills/1100-project-plan/references/pm-practice-checklist.md（スキル本体は除外。1500 のゲートチェックから参照される資料だけを置く）"
+    "skills/1100-project-plan/references/pm-practice-checklist.md（スキル本体は除外。1500 のゲートチェックから参照される資料だけを置く）",
+    "rules/coding-frontend.md",
+    "rules/coding-error-handling.md"
   ],
   "local": [
     "agents/customer-reviewer.md・personas/customer（サイト訪問者向けに書き換え済み。導入元の更新では上書きしない）",
     "skills/webapp-testing（anthropics/skills 由来）"
   ],
-  "excluded": "上記以外のスキル・Agent・ペルソナ・テンプレート、.claude/CLAUDE.md（公開リポジトリのため必要最小限に限定。作業の前提はリポジトリ直下の CLAUDE.md）"
+  "excluded": "上記以外のスキル・Agent・ペルソナ・テンプレート・ルール、.claude/CLAUDE.md（公開リポジトリのため必要最小限に限定。作業の前提はリポジトリ直下の CLAUDE.md）。1610-security-audit はエフォート max で費用が大きく、security のペルソナ・Agent も要るため入れていない"
 }
