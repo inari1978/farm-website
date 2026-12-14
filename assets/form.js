@@ -1,4 +1,4 @@
-// フォームの共通部品（お問い合わせ contact.js・予約 reserve.js から使う）
+// フォームの共通部品（お問い合わせ contact.js から使う。作り置きのサイトの予約フォームと同じ部品）
 
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

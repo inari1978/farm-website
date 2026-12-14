@@ -13,7 +13,7 @@ const sendError = document.getElementById("e-send");
 
 if (isDemo) showDemoNotes();
 
-// 予約画面などから「個人情報の取り扱い」へのリンクで来たときは、説明を開いておく
+// 「個人情報の取り扱い」へのリンク（#privacy）で来たときは、説明を開いておく
 if (location.hash === "#privacy") document.querySelector("#privacy details").open = true;
 
 // 文字数の表示

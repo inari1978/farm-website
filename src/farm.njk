@@ -3,7 +3,7 @@
 {% set c = farm %}
 {% block body %}
 
-{{ m.hero(page, root, kitchen, c.hero) }}
+{{ m.hero(page, root, kitchenUrl, c.hero) }}
 
 <main>
 
@@ -61,7 +61,7 @@
       <article>
         <span class="status">{{ item.status }}</span>
         <h3>{{ item.title | heading }}</h3>
-        <p>{{ item.text }}{% if item.kitchen_link and kitchen.published %} <a href="{{ root }}kitchen/">くわしく見る</a>{% endif %}</p>
+        <p>{{ item.text }}{% if item.kitchen_link and kitchenUrl %} <a href="{{ kitchenUrl }}">くわしく見る</a>{% endif %}</p>
       </article>
       {%- endfor %}
     </div>

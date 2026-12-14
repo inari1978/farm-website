@@ -1,6 +1,7 @@
 # farm-website
 
-DiDiFarm のホームページ。GitHub Pages で公開する静的サイト。全体像は `README.md`。
+DiDiFarm（長野の畑）のホームページ。GitHub Pages で公開する静的サイト。全体像は `README.md`。
+作り置き（料理代行）は別事業として別のサイト・別のリポジトリに分けた（将来の法人化・売却で事業ごとに渡せるようにするため）。このリポジトリに作り置きのページや予約の仕組みを戻さない。作り置きへは `content/site.yml` の `kitchen_site_url` からリンクするだけにする
 
 ## 技術構成
 
@@ -33,7 +34,7 @@ npm run build
 - **`content/*.yml` と `images/` は編集画面から変わる**。頼まれていない限り、文章や写真を書き換えない
 - **公開URLは `scripts/build.mjs` の `SITE_URL` だけに書く**。ほかの場所に直接書かない
 - ひな形の値は自動でエスケープされる。HTML を出すフィルター（`lines`・`paras`・`heading`）を足すときは、必ずエスケープしてから組み立てる
-- リンク先のURLは `safeUrl` を通す
+- リンク先のURLは `safeUrl` を通す。作り置きのサイトのURL（`kitchenUrl`）は `scripts/build.mjs` で http(s) か確かめてから渡す（空なら「準備中」。`safeUrl` はインスタに置き換えるため使わない）
 - CSS は `!important` とインラインの `style` を使わない。色は `:root` の変数を使う
 - CSS は「共通の部品 → ページごと → フォーム」の順に並べ、スマホ向け（幅760px以下）の指定はそのまとまりの直後に置く。末尾に継ぎ足さない
 - ページ間のリンクは `{{ root }}` から書く（`../` を直接書かない）
@@ -43,7 +44,7 @@ npm run build
 
 ## 文書
 
-仕様書・運用ガイド・Google Apps Script（お問い合わせと予約の受け口）は、別のリポジトリ `farm-website-docs` にある。
+仕様書・運用ガイド・Google Apps Script（お問い合わせの受け口）は、別のリポジトリ `farm-website-docs` にある。
 しくみや手順を変えたら、そちらの運用ガイドと仕様書も合わせて直す。
 
 ## 公開

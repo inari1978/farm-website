@@ -2,7 +2,7 @@
 {% import "_macros.njk" as m %}
 {% block body %}
 <header class="page-head">
-  {{ m.siteHead(page, root, kitchen) }}
+  {{ m.siteHead(page, root, kitchenUrl) }}
   <!-- 等高線：山あいの畑らしさを出す飾り（キャッチコピーのないページ用に、低く短くしたもの） -->
   <svg class="contour" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
     <path opacity=".10" d="M0 230 C200 200 330 150 520 140 S860 110 1200 130"/>
@@ -11,7 +11,10 @@
   </svg>
   <div class="inner">
     <h1>お問い合わせ</h1>
-    <p>畑の野菜のこと、<wbr>作り置きのこと、<wbr>なんでもどうぞ。<br>送信後、<wbr>受付確認のメールを<wbr>お送りします。</p>
+    <p>畑のこと、<wbr>野菜のこと、<wbr>なんでもどうぞ。<br>送信後、<wbr>受付確認のメールを<wbr>お送りします。</p>
+    {%- if kitchenUrl %}
+    <p class="page-head-note">作り置きのご相談・ご予約は、<a href="{{ kitchenUrl }}">作り置きのサイト</a>からお願いします。</p>
+    {%- endif %}
   </div>
 </header>
 
@@ -37,15 +40,15 @@
         <fieldset class="field">
           <legend>お問い合わせの種類<span class="opt">任意</span></legend>
           <div class="chips">
-            <label class="chip"><input type="radio" name="topic" value="作り置きについて"><span>作り置きについて</span></label>
             <label class="chip"><input type="radio" name="topic" value="野菜について"><span>野菜について</span></label>
+            <label class="chip"><input type="radio" name="topic" value="畑について"><span>畑について</span></label>
             <label class="chip"><input type="radio" name="topic" value="その他"><span>その他</span></label>
           </div>
         </fieldset>
 
         <div class="field">
           <label for="f-message">内容<span class="req">必須</span></label>
-          <textarea id="f-message" name="message" rows="7" required maxlength="2000" placeholder="例：作り置きをお願いしたいです。世田谷区で、土曜日の午前を希望しています。"></textarea>
+          <textarea id="f-message" name="message" rows="7" required maxlength="2000" placeholder="例：収穫した野菜を分けていただくことはできますか。"></textarea>
           <p class="hint"><span id="count">0</span> / 2000文字</p>
           <p class="error" id="e-message" hidden>内容を入力してください。</p>
         </div>
@@ -61,7 +64,6 @@
             <summary>個人情報の取り扱いについて</summary>
             <ul>
               <li>お問い合わせでいただいたお名前（任意）・メールアドレス・内容は、お返事のためだけに使います。</li>
-              <li>作り置きのご予約でいただいたお名前・メールアドレス・ご住所・ご要望は、ご予約の確認とご連絡、ご自宅への訪問、献立づくりのためだけに使います。</li>
               <li>ご本人の同意なく、第三者に渡すことはありません（法令にもとづく場合を除きます）。</li>
               <li>いただいた内容は、DiDiFarm が責任をもって管理します。</li>
               <li>ご自身の情報の確認・削除をご希望の場合は、このフォームからご連絡ください。</li>

@@ -3,7 +3,7 @@
 {% set c = top %}
 {% block body %}
 
-{{ m.hero(page, root, kitchen, c.hero) }}
+{{ m.hero(page, root, kitchenUrl, c.hero) }}
 
 <main>
 
@@ -28,14 +28,15 @@
           <span class="go">畑のページを見る</span>
         </div>
       </a>
-      {%- set doorTag = 'a' if kitchen.published else 'div' %}
-      <{{ doorTag }} class="door"{% if kitchen.published %} href="{{ root }}kitchen/"{% endif %}>
+      {#- 作り置きは別のサイト。URLが入るまでは、リンクにせず「準備中」と出す #}
+      {%- set doorTag = 'a' if kitchenUrl else 'div' %}
+      <{{ doorTag }} class="door"{% if kitchenUrl %} href="{{ kitchenUrl }}"{% endif %}>
         {{ m.photo(c.kitchen_card.photo, '畑の野菜でつくった作り置き', '作り置きの料理', root) }}
         <div class="door-body">
           <h3>畑の野菜で、<wbr>作り置き</h3>
           <p>{{ c.kitchen_card.text }}</p>
-          {%- if kitchen.published %}
-          <span class="go">作り置きのページを見る</span>
+          {%- if kitchenUrl %}
+          <span class="go">作り置きのサイトを見る</span>
           {%- else %}
           <span class="go">準備中です。始まったらインスタでお知らせします</span>
           {%- endif %}
