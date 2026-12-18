@@ -109,7 +109,7 @@ ISTQB CTFL v4.0／JSTQBの用語に合わせ、テスト設計の根拠とする
 ## 参照基準
 - ISTQB CTFL v4.0／JSTQB Foundation Level シラバス（日本語版 V4.0.J02）: 用語・テスト技法（第4章）: https://jstqb.jp/
 - ISO/IEC 25010:2023: テスト観点の導出
-- その他の基準は `1601-test-common` 7章
+- その他の基準は `1601-test-common` 8章
 - 版は2026-12時点の確認。改訂の有無は利用時に原典で確認する
 
 ## 関連スキル
