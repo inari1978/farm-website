@@ -4,6 +4,7 @@ paths:
   - "**/*.ts"
   - "**/*.tsx"
   - "**/*.js"
+  - "**/*.rs"
   - "**/*.ps1"
 ---
 
@@ -16,7 +17,7 @@ paths:
 - `except: pass` / `catch (e) {}` のような**サイレントな握りつぶしは禁止**。最低限ログに残すか、呼び出し元に伝播させる。
 - エラーメッセージには**コンテキスト**（対象のURL・ファイルパス・操作名など）を含める。「failed」だけでは原因追跡ができない。
   - URL・クエリ・ヘッダに含まれるトークン・APIキー・パスワード等の秘密情報は、エラーメッセージ・ログに出す前にマスクする（例: `?api_key=***`）。
-- タイムアウトを明示的に設定する（Pythonなら`requests`の`timeout=`、Node/TSなら`AbortController`等）。無制限待機はハングの原因になる。
+- タイムアウトを明示的に設定する（Pythonなら`requests`の`timeout=`、Node/TSなら`AbortController`等、Rustなら`tokio::time::timeout`やクライアントの`timeout`）。無制限待機はハングの原因になる。
 
 ## 適用しない場面
 
